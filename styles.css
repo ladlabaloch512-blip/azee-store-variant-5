@@ -228,3 +228,10 @@ form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="nu
 .acc-body { padding: 0; }
 .acc-inner { padding: 0 18px 16px; }
 .acc.closed .acc-body { height: 0; }
+
+/* ---- Gate 5 fix: summary lines stack at phone widths ---- */
+@media (max-width: 480px) {
+  .sum-line { flex-wrap: wrap; }
+  .sum-line span:first-child { flex: 1 1 100%; min-width: 0; }
+  .sum-line span:last-child { margin-left: auto; white-space: nowrap; }
+}
