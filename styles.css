@@ -159,3 +159,17 @@ form input[type="text"], form input[type="tel"], form input[type="number"] { wid
   .shop-trow { grid-template-columns: 90px 1fr; }
   .footer-in { grid-template-columns: 1fr 1fr; }
 }
+
+/* R2: cart footer 5 equal columns in one row */
+.footer-cart .footer-in { grid-template-columns: repeat(5, 1fr); }
+
+/* R2 fixes */
+.hero { padding: 92px 0 54px; }
+.checkout-stack .page-title { font-size: 46px; color: var(--gold-bright); text-transform: uppercase; letter-spacing: 3px; }
+.emblem-panel { position: relative; }
+.emblem-panel .corner { position: absolute; width: 56px; height: 56px; }
+.emblem-panel .corner.tl { top: 16px; left: 16px; }
+.emblem-panel .corner.tr { top: 16px; right: 16px; transform: scaleX(-1); }
+.emblem-panel .corner.bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+.emblem-panel .corner.br { bottom: 16px; right: 16px; transform: scale(-1, -1); }
+@media (max-width: 900px) { .footer-cart .footer-in { grid-template-columns: 1fr 1fr; } }

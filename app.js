@@ -138,6 +138,7 @@ function renderDetail() {
         <div class="qty-ctrl"><button type="button" data-qminus aria-label="Decrease quantity">-</button><input id="qty" type="number" value="1" min="1"><button type="button" data-qplus aria-label="Increase quantity">+</button></div>
       </div>
       <button class="btn" data-detail-add>Add to Cart</button></div>
+      ${document.body.dataset.variant === "5" ? '<div data-accordions></div>' : ''}
     </div>`;
   const qty = $("#qty", wrap);
   $("[data-qminus]", wrap).addEventListener("click", () => { qty.value = Math.max(1, (parseInt(qty.value) || 1) - 1); });
