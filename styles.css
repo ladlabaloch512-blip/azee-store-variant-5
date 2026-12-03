@@ -218,9 +218,8 @@ form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="nu
 .qty-ctrl button { transition: background-color 150ms ease; }
 .qty-ctrl button:hover { background: var(--panel); }
 .remove-btn { transition: color 180ms ease, transform 150ms ease; }
-.acc-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 320ms var(--ease-premium); }
-.acc.closed .acc-body { grid-template-rows: 0fr; }
-.acc-body > .acc-inner { overflow: hidden; min-height: 0; }
+.acc-body { overflow: hidden; }
+.acc-body > .acc-inner { min-height: 0; }
 .acc summary { position: relative; list-style: none; padding-right: 44px; }
 .acc summary::-webkit-details-marker { display: none; }
 .acc summary::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--gold-bright); border-bottom: 2px solid var(--gold-bright); transform: translateY(-30%) rotate(225deg); transition: transform 200ms ease; }
@@ -228,3 +227,4 @@ form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="nu
 
 .acc-body { padding: 0; }
 .acc-inner { padding: 0 18px 16px; }
+.acc.closed .acc-body { height: 0; }

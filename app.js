@@ -164,9 +164,19 @@ function renderDetail() {
       <details class="acc closed"><summary>Price</summary><div class="acc-body"><div class="acc-inner"><p>${priceText(p.id)}</p></div></div></details>`;
     $$(".acc > summary", acc).forEach(sum => sum.addEventListener("click", e => {
       e.preventDefault();
-      const det = sum.parentElement;
-      if (det.open) { det.classList.add("closed"); setTimeout(() => { det.open = false; }, 330); }
-      else { det.open = true; det.classList.add("closed"); void det.offsetWidth; requestAnimationFrame(() => det.classList.remove("closed")); }
+      const det = sum.parentElement, accBody = det.querySelector(".acc-body");
+      accBody.getAnimations().forEach(a => a.cancel());
+      const ACC_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+      if (det.open) {
+        const startH = accBody.offsetHeight;
+        det.classList.add("closed");
+        const anim = accBody.animate([{ height: startH + "px" }, { height: "0px" }], { duration: 320, easing: ACC_EASE, fill: "forwards" });
+        anim.onfinish = () => { det.open = false; anim.cancel(); };
+      } else {
+        det.open = true; det.classList.remove("closed");
+        const anim = accBody.animate([{ height: "0px" }, { height: accBody.offsetHeight + "px" }], { duration: 320, easing: ACC_EASE, fill: "forwards" });
+        anim.onfinish = () => anim.cancel();
+      }
     }));
   }
 }
