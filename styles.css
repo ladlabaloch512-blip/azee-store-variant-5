@@ -58,7 +58,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 20px 70px; }
 .cart-row { display: grid; grid-template-columns: 90px 1fr auto auto auto; gap: 18px; align-items: center; border-bottom: 1px solid var(--line); padding: 16px 0; }
 .cart-row img { width: 90px; height: 90px; object-fit: cover; }
 .cart-row h3 { font-weight: normal; font-size: 19px; color: #f5edd6; }
-.remove-btn { background: none; border: none; color: #e08a8a; cursor: pointer; font-family: Arial, sans-serif; font-size: 13px; }
+.remove-btn { background: none; border: none; color: var(--gold-bright); cursor: pointer; font-family: Arial, sans-serif; font-size: 13px; }
 .summary-box { border: 1px solid var(--line); background: var(--panel); padding: 24px; }
 .summary-box h2 { font-weight: normal; font-size: 24px; margin-bottom: 14px; color: #f5edd6; }
 .sum-line { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
@@ -113,7 +113,7 @@ form input[type="text"], form input[type="tel"], form input[type="number"] { wid
 .brand-split p { color: var(--muted); font-size: 17px; line-height: 1.55; }
 /* Shop split: left emblem panel + right table list */
 .shop-split { display: grid; grid-template-columns: 1fr 2fr; gap: 38px; align-items: start; padding-top: 36px; }
-.shop-panel { background-color: #0d110a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 8 C48 22 48 38 36 52 C24 38 24 22 36 8 Z' fill='none' stroke='%233a4a22' stroke-width='2'/%3E%3C/svg%3E"); border: 1px solid var(--line); padding: 38px 26px; text-align: center; position: sticky; top: 96px; }
+.shop-panel { background: #060606; border: 1px solid var(--line); padding: 38px 26px; text-align: center; position: sticky; top: 96px; }
 .shop-panel img { width: 230px; margin: 0 auto 16px; }
 .shop-panel h2 { font-weight: normal; font-size: 23px; color: var(--gold-bright); line-height: 1.4; }
 .shop-panel p { color: var(--muted); margin-top: 8px; font-style: italic; }
