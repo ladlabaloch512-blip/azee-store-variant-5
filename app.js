@@ -177,7 +177,7 @@ function summaryHTML() {
   let total = 0, allPriced = ids.length > 0;
   ids.forEach(id => { const n = priceNum(id); if (n === null) allPriced = false; else total += n * c[id]; });
   return `<h2>Order Summary</h2>
-    ${ids.map(id => { const p = productById(id); return `<p class="sum-line"><span>${p.name} x ${c[id]}</span><span>${priceNum(id) !== null ? priceNum(id) * c[id] : priceText(id)}</span></p>`; }).join("")}
+    ${ids.map(id => { const p = productById(id); return `<p class="sum-line"><span>${p.name} ${p.size} x ${c[id]}</span><span>${priceNum(id) !== null ? priceNum(id) * c[id] : priceText(id)}</span></p>`; }).join("")}
     <p class="sum-line sum-total"><span>Total</span><span>${allPriced ? total : "Price: to be confirmed"}</span></p>`;
 }
 function renderCart() {
