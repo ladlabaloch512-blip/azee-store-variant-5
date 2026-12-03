@@ -235,3 +235,52 @@ form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="nu
   .sum-line span:first-child { flex: 1 1 100%; min-width: 0; }
   .sum-line span:last-child { margin-left: auto; white-space: nowrap; }
 }
+
+/* ---- UI/UX fix round ---- */
+.price.tbc { display: inline-block; color: var(--muted); font-size: 14px; border: 1px solid var(--line); padding: 5px 12px; background: transparent; }
+.tbc-text { color: var(--muted); font-weight: normal; font-size: 14px; }
+.line-total.tbc { color: var(--muted); font-size: 14px; }
+.sum-count { font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.continue-line { margin-top: 12px; text-align: center; font-size: 15px; }
+.continue-line a { color: var(--muted); }
+.continue-line a:hover { color: var(--gold-bright); }
+.remove-btn { font-size: 14px; letter-spacing: 1px; padding: 8px 12px; min-height: 40px; }
+@media (max-width: 768px) { .remove-btn { min-height: 44px; } }
+.cart-row img { object-fit: contain; background: #191713; }
+.shop-trow img { object-fit: contain; background: #191713; }
+.hero-media img { object-fit: contain; background: #191713; }
+.hero-media .hero-logo { background: #000; }
+.admin-hint { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 2px 0 14px; }
+.section-head { font-size: 15px; letter-spacing: 2.5px; color: var(--gold-bright); font-family: Arial, sans-serif; margin-bottom: 20px; }
+.wcard-view { width: calc(100% - 36px); margin: 12px 18px 18px; }
+.footer-cart .footer-in { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) {
+  .shop-panel { display: flex; align-items: center; gap: 14px; text-align: left; padding: 12px 16px; }
+  .shop-panel img { width: 44px; margin: 0; }
+  .shop-panel h2 { font-size: 17px; }
+  .shop-panel p { margin: 0; }
+  .shop-trow { grid-template-columns: 90px 1fr; grid-template-areas: "thumb name" "thumb brand" "thumb size" "thumb price" "actions actions"; row-gap: 2px; }
+  .shop-trow > a { grid-area: thumb; }
+  .shop-trow h3 { grid-area: name; }
+  .shop-trow .t-brand { grid-area: brand; color: var(--muted); }
+  .shop-trow .t-size { grid-area: size; color: var(--muted); }
+  .shop-trow .price { grid-area: price; }
+  .shop-trow .trow-actions { grid-area: actions; }
+  .shop-trow .trow-actions .btn { width: 100%; text-align: center; }
+}
+.other-products { margin-top: 54px; }
+.other-products > h2 { font-weight: normal; font-size: 28px; text-align: center; color: var(--gold-bright); margin-bottom: 22px; }
+.other-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.mini-card { border: 1px solid var(--line); background: var(--panel); display: grid; grid-template-columns: 40% 60%; }
+.mini-card img { width: 100%; height: 100%; object-fit: contain; background: #191713; aspect-ratio: 4 / 3; }
+.mini-body { padding: 18px; display: flex; flex-direction: column; align-items: flex-start; }
+.mini-body h3 { font-weight: normal; font-size: 20px; color: #f5edd6; margin: 4px 0 2px; }
+.mini-body .btn { margin-top: 12px; }
+@media (max-width: 768px) { .other-grid { grid-template-columns: 1fr; } }
+.sticky-buy { display: none; }
+@media (max-width: 768px) {
+  .sticky-buy { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #060606; border-top: 1px solid var(--gold); padding: 10px 16px; align-items: center; gap: 12px; }
+  .sticky-buy span { flex: 1; font-size: 16px; color: #f5edd6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.has-sticky main { padding-bottom: 120px; }
+}
+@media (max-width: 480px) { .sum-line { row-gap: 2px; padding: 9px 0; } }
