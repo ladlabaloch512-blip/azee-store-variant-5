@@ -149,7 +149,9 @@ function renderDetail() {
   $("[data-qplus]", wrap).addEventListener("click", () => { qty.value = (parseInt(qty.value) || 1) + 1; });
   $("[data-detail-add]", wrap).addEventListener("click", () => addToCart(p.id, Math.max(1, parseInt(qty.value) || 1)));
   $$("[data-thumb]", wrap).forEach(t => t.addEventListener("click", () => {
-    $("[data-main-img]", wrap).src = t.dataset.thumb;
+    const mainImg = $("[data-main-img]", wrap);
+    mainImg.src = t.dataset.thumb;
+    mainImg.classList.remove("swap-settle"); void mainImg.offsetWidth; mainImg.classList.add("swap-settle");
     $$("[data-thumb]", wrap).forEach(x => x.classList.remove("active")); t.classList.add("active");
   }));
   const acc = $("[data-accordions]");
