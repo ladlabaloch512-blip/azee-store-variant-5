@@ -281,6 +281,8 @@ form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="nu
 @media (max-width: 768px) {
   .sticky-buy { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #060606; border-top: 1px solid var(--gold); padding: 10px 16px; align-items: center; gap: 12px; }
   .sticky-buy span { flex: 1; font-size: 16px; color: #f5edd6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  body.has-sticky main { padding-bottom: 120px; }
+  body.has-sticky { padding-bottom: 88px; }
 }
 @media (max-width: 480px) { .sum-line { row-gap: 2px; padding: 9px 0; } }
+@media (max-width: 900px) { .footer-cart .footer-in { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .footer-cart .footer-in { grid-template-columns: 1fr; } }
