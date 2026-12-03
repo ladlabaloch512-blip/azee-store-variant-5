@@ -173,3 +173,58 @@ form input[type="text"], form input[type="tel"], form input[type="number"] { wid
 .emblem-panel .corner.bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
 .emblem-panel .corner.br { bottom: 16px; right: 16px; transform: scale(-1, -1); }
 @media (max-width: 900px) { .footer-cart .footer-in { grid-template-columns: 1fr 1fr; } }
+
+/* ---- Gate 4 animations (approved list) ---- */
+:root { --ease-premium: cubic-bezier(0.22, 1, 0.36, 1); --line-bright: #4a463c; }
+@keyframes settle-hero { from { transform: translateY(8px); } to { transform: translateY(0); } }
+@keyframes settle-sm { from { transform: translateY(4px); } to { transform: translateY(0); } }
+@keyframes border-warm { from { border-color: var(--line); } to { border-color: var(--gold); } }
+@keyframes badge-pulse { 0% { transform: scale(1); } 35% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes hero-photo { from { transform: scale(1.02); } to { transform: scale(1); } }
+@keyframes confirm-settle { from { transform: translateY(8px); } to { transform: translateY(0); } }
+.btn, .btn-ghost, .btn-outline { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 120ms ease; }
+.btn:active, .btn-ghost:active, .btn-outline:active { transform: scale(0.98); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 1px solid var(--gold-bright); outline-offset: 2px; }
+.main-nav a { position: relative; transition: color 180ms ease; }
+.main-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--gold-bright); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-premium); }
+.main-nav a:hover { color: var(--gold-bright); }
+.main-nav a:hover::after { transform: scaleX(1); }
+.footer-links a, .breadcrumb a { transition: color 180ms ease; }
+.footer-links a:hover, .breadcrumb a:hover { color: var(--gold-bright); }
+.hero-copy { animation: settle-hero 550ms var(--ease-premium); }
+.hero { animation: border-warm 700ms ease forwards; }
+.hero-media img { animation: hero-photo 900ms var(--ease-premium); }
+.hero-media img:nth-child(2) { animation-delay: 60ms; }
+.hero-media img:nth-child(3) { animation-delay: 120ms; }
+.hero-media img:nth-child(4) { animation-delay: 180ms; }
+.page-title, .cart-title { animation: settle-sm 350ms var(--ease-premium); }
+.breadcrumb { animation: settle-sm 350ms var(--ease-premium); }
+.cart-count.pulse { animation: badge-pulse 280ms var(--ease-premium); }
+.toast { transform: translateX(-50%) translateY(24px); transition: transform 250ms var(--ease-premium); }
+.toast.show { transform: translateX(-50%) translateY(0); }
+form input[type="text"], form input[type="tel"], form input[type="number"] { transition: border-color 180ms ease; }
+form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="number"]:focus { border-color: var(--gold-bright); }
+.confirmation.settle { animation: confirm-settle 400ms var(--ease-premium); }
+.wcard { transition: border-color 240ms ease; }
+.wcard:hover { border-color: var(--line-bright); }
+.wcard > a { display: block; overflow: hidden; }
+.wcard > a img { transition: transform 300ms var(--ease-premium); }
+.wcard:hover > a img { transform: scale(1.03); }
+.shop-trow { transition: background-color 200ms ease; }
+.shop-trow:hover, .shop-trow:active { background: var(--panel); }
+.shop-trow > a { display: block; width: 90px; height: 90px; overflow: hidden; }
+.shop-trow > a img { transition: transform 300ms var(--ease-premium); }
+.shop-trow:hover > a img { transform: scale(1.04); }
+.qty-ctrl button { transition: background-color 150ms ease; }
+.qty-ctrl button:hover { background: var(--panel); }
+.remove-btn { transition: color 180ms ease, transform 150ms ease; }
+.acc-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 320ms var(--ease-premium); }
+.acc.closed .acc-body { grid-template-rows: 0fr; }
+.acc-body > .acc-inner { overflow: hidden; min-height: 0; }
+.acc summary { position: relative; list-style: none; padding-right: 44px; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--gold-bright); border-bottom: 2px solid var(--gold-bright); transform: translateY(-30%) rotate(225deg); transition: transform 200ms ease; }
+.acc.closed summary::after { transform: translateY(-70%) rotate(45deg); }
+
+.acc-body { padding: 0; }
+.acc-inner { padding: 0 18px 16px; }

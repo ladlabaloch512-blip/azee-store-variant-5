@@ -16,7 +16,11 @@ function getPrices() { return load(K.prices, {}); }
 function priceText(id) { const p = getPrices()[id]; return (p && String(p).trim()) ? String(p).trim() : "Price: to be confirmed"; }
 function priceNum(id) { const p = getPrices()[id]; if (!p) return null; const n = parseFloat(String(p).replace(/[^0-9.]/g, "")); return isNaN(n) ? null : n; }
 function cartCount() { return Object.values(getCart()).reduce((a, b) => a + b, 0); }
-function renderBadge() { const b = $("[data-cart-count]"); if (b) { b.textContent = cartCount(); b.style.display = cartCount() ? "inline-flex" : "none"; } }
+let lastBadgeCount = null;
+function renderBadge() { const b = $("[data-cart-count]"); if (!b) return; const n = cartCount();
+  b.textContent = n; b.style.display = n ? "inline-flex" : "none";
+  if (lastBadgeCount !== null && n !== lastBadgeCount && n > 0) { b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); }
+  lastBadgeCount = n; }
 function toast(msg) { let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); } t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
 function addToCart(id, qty) { const c = getCart(); c[id] = (c[id] || 0) + (qty || 1); if (c[id] <= 0) delete c[id]; setCart(c); toast("Added to cart"); }
 function productById(id) { return PRODUCTS.find(p => p.id === id); }
@@ -153,9 +157,15 @@ function renderDetail() {
     const facts = [`Name: ${p.name}`, `Size: ${p.size}`, `Brand: ${p.brand}`];
     if (p.id === "melano") facts.push("Code: STT056789");
     acc.innerHTML = `
-      <details class="acc" open><summary>Product Facts</summary><div class="acc-body">${facts.map(f => `<p>${f}</p>`).join("")}</div></details>
-      <details class="acc"><summary>On the Box</summary><div class="acc-body">${p.lines.map(l => `<p>&ldquo;${l}&rdquo;</p>`).join("")}</div></details>
-      <details class="acc"><summary>Price</summary><div class="acc-body"><p>${priceText(p.id)}</p></div></details>`;
+      <details class="acc" open><summary>Product Facts</summary><div class="acc-body"><div class="acc-inner">${facts.map(f => `<p>${f}</p>`).join("")}</div></div></details>
+      <details class="acc closed"><summary>On the Box</summary><div class="acc-body"><div class="acc-inner">${p.lines.map(l => `<p>&ldquo;${l}&rdquo;</p>`).join("")}</div></div></details>
+      <details class="acc closed"><summary>Price</summary><div class="acc-body"><div class="acc-inner"><p>${priceText(p.id)}</p></div></div></details>`;
+    $$(".acc > summary", acc).forEach(sum => sum.addEventListener("click", e => {
+      e.preventDefault();
+      const det = sum.parentElement;
+      if (det.open) { det.classList.add("closed"); setTimeout(() => { det.open = false; }, 330); }
+      else { det.open = true; det.classList.add("closed"); void det.offsetWidth; requestAnimationFrame(() => det.classList.remove("closed")); }
+    }));
   }
 }
 function cartRowsHTML(editable) {
@@ -208,7 +218,7 @@ function renderCheckout() {
       <p>${order.name} - ${order.phone}</p><p>${order.address}, ${order.city}</p>
       ${order.items.map(i => `<p class="sum-line"><span>${i.name} (${i.size}) x ${i.qty}</span><span>${i.price}</span></p>`).join("")}
       <p><a class="btn" href="shop.html">Continue Shopping</a></p>`;
-    conf.style.display = ""; form.style.display = "none"; if (sum) (sum.closest(".summary-box") || sum).style.display = "none";
+    conf.style.display = ""; conf.classList.remove("settle"); void conf.offsetWidth; conf.classList.add("settle"); form.style.display = "none"; if (sum) (sum.closest(".summary-box") || sum).style.display = "none";
     $$("[data-place-order]").forEach(b => b.style.display = "none");
     conf.scrollIntoView();
   });
