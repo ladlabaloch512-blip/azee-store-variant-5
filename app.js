@@ -22,6 +22,51 @@ function addToCart(id, qty) { const c = getCart(); c[id] = (c[id] || 0) + (qty |
 function productById(id) { return PRODUCTS.find(p => p.id === id); }
 
 function cardHTML(p, style) {
+  if (style === "hcard") {
+    return `<article class="product-card hcard">
+      <a class="hcard-img" href="product.html?p=${p.id}"><img src="${p.img}" alt="${p.name}"></a>
+      <div class="card-body">
+        <p class="brand">${p.brand}</p>
+        <h3><a href="product.html?p=${p.id}">${p.name}</a></h3>
+        <p class="size">${p.size}</p>
+        ${p.lines.map(l => `<p class="line">${l}</p>`).join("")}
+        <p class="price" data-price="${p.id}">${priceText(p.id)}</p>
+        <div class="row-actions"><a class="btn btn-ghost" href="product.html?p=${p.id}">View Details</a><button class="btn" data-add="${p.id}">Add to Cart</button></div>
+      </div></article>`;
+  }
+  if (style === "ccard") {
+    return `<article class="product-card ccard">
+      <a href="product.html?p=${p.id}"><img src="${p.img}" alt="${p.name}"></a>
+      <div class="card-body">
+        <p class="brand">${p.brand}</p>
+        <h3><a href="product.html?p=${p.id}">${p.name}</a></h3>
+        <p class="size">${p.size}</p>
+        ${p.lines.map(l => `<p class="line">${l}</p>`).join("")}
+        <p class="price" data-price="${p.id}">${priceText(p.id)}</p>
+        <a class="btn btn-outline btn-wide" href="product.html?p=${p.id}">View Details</a>
+        <button class="btn btn-text" data-add="${p.id}">Add to Cart</button>
+      </div></article>`;
+  }
+  if (style === "wcard") {
+    return `<article class="product-card wcard">
+      <div class="wcard-head"><p class="brand">${p.brand}</p><h3><a href="product.html?p=${p.id}">${p.name}</a></h3></div>
+      <a href="product.html?p=${p.id}"><img src="${p.img}" alt="${p.name}"></a>
+      <div class="card-body">
+        <p class="size">${p.size}</p>
+        ${p.lines.map(l => `<p class="line">${l}</p>`).join("")}
+        <p class="price" data-price="${p.id}">${priceText(p.id)}</p>
+      </div>
+      <button class="btn wcard-bar" data-add="${p.id}">Add to Cart</button></article>`;
+  }
+  if (style === "trow") {
+    return `<div class="shop-trow">
+      <a href="product.html?p=${p.id}"><img src="${p.img}" alt="${p.name}"></a>
+      <h3><a href="product.html?p=${p.id}">${p.name}</a></h3>
+      <p>${p.brand}</p><p>${p.size}</p>
+      <p class="price" data-price="${p.id}">${priceText(p.id)}</p>
+      <div class="trow-actions"><button class="btn" data-add="${p.id}">Add to Cart</button><a class="btn btn-ghost" href="product.html?p=${p.id}">View Details</a></div>
+    </div>`;
+  }
   if (style === "row") {
     return `<article class="product-row">
       <a class="row-img" href="product.html?p=${p.id}"><img src="${p.img}" alt="${p.name}"></a>
@@ -47,24 +92,27 @@ function cardHTML(p, style) {
 }
 function bindAddButtons(root) { $$("[data-add]", root).forEach(b => b.addEventListener("click", () => addToCart(b.dataset.add, 1))); }
 
+function brandBlockHTML() {
+  return `<article class="brand-block"><img src="images/logo-transparent.png" alt="AZEE Aesthetic Clinic & Maternity Home logo"><h3>AZEE Aesthetic Clinic &amp; Maternity Home</h3><p class="line">Medicated Products</p></article>`;
+}
+function boutiqueHTML(cardStyle) {
+  return `<div class="shop-row-2">${cardHTML(PRODUCTS[0], cardStyle)}${cardHTML(PRODUCTS[1], cardStyle)}</div>
+    <div class="shop-row-2">${cardHTML(PRODUCTS[2], cardStyle)}${brandBlockHTML()}</div>`;
+}
 function renderHome() {
   $$("[data-hero-price]").forEach(el => { el.textContent = priceText(el.dataset.heroPrice); });
   $$("[data-hero-add]").forEach(b => b.addEventListener("click", () => addToCart(b.dataset.heroAdd, 1)));
   const grid = $("[data-home-products]"); if (!grid) return;
   const style = grid.dataset.homeProducts;
-  grid.innerHTML = PRODUCTS.map(p => cardHTML(p, style)).join("");
+  if (style === "boutique-h") { grid.innerHTML = boutiqueHTML("hcard"); }
+  else { grid.innerHTML = PRODUCTS.map(p => cardHTML(p, style)).join(""); }
   bindAddButtons(grid);
 }
 function renderShop() {
   const grid = $("[data-shop-products]"); if (!grid) return;
   const style = grid.dataset.shopProducts;
-  if (style === "boutique") {
-    grid.innerHTML = `<div class="shop-row-2">${cardHTML(PRODUCTS[0])}${cardHTML(PRODUCTS[1])}</div>
-      <div class="shop-row-2">${cardHTML(PRODUCTS[2])}
-      <article class="brand-block"><img src="images/logo-black.png" alt="AZEE Aesthetic Clinic & Maternity Home logo"><h3>AZEE Aesthetic Clinic &amp; Maternity Home</h3><p class="line">Medicated Products</p></article></div>`;
-  } else {
-    grid.innerHTML = PRODUCTS.map(p => cardHTML(p, style)).join("");
-  }
+  if (style === "boutique") { grid.innerHTML = boutiqueHTML("ccard"); }
+  else { grid.innerHTML = PRODUCTS.map(p => cardHTML(p, style)).join(""); }
   bindAddButtons(grid);
 }
 function renderDetail() {
@@ -72,25 +120,42 @@ function renderDetail() {
   const id = new URLSearchParams(location.search).get("p") || "melano";
   const p = productById(id) || PRODUCTS[0];
   document.title = p.name + " - AZEE Aesthetic Clinic & Maternity Home";
+  const crumb = $("[data-breadcrumb]");
+  if (crumb) crumb.innerHTML = `<a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span>${p.name}</span>`;
+  const thumbs = document.body.dataset.variant === "3" ? `<div class="thumb-row">
+      <button type="button" class="thumb active" data-thumb="${p.img}"><img src="${p.img}" alt=""></button>
+      <button type="button" class="thumb" data-thumb="images/${p.id}-t2.jpg"><img src="images/${p.id}-t2.jpg" alt=""></button>
+      <button type="button" class="thumb" data-thumb="images/${p.id}-t3.jpg"><img src="images/${p.id}-t3.jpg" alt=""></button></div>` : "";
   wrap.innerHTML = `
-    <div class="detail-media"><img src="${p.img}" alt="${p.name}"></div>
+    <div class="detail-media"><img data-main-img src="${p.img}" alt="${p.name}">${thumbs}</div>
     <div class="detail-body">
       <p class="brand">${p.brand}</p>
       <h1>${p.name}</h1>
       <p class="size">${p.size}</p>
       ${p.lines.map(l => `<p class="line">${l}</p>`).join("")}
       <p class="price" data-price="${p.id}">${priceText(p.id)}</p>
-      <div class="qty-row"><label for="qty">Quantity</label>
+      <div class="buy-row"><div class="qty-row"><label for="qty">Quantity</label>
         <div class="qty-ctrl"><button type="button" data-qminus aria-label="Decrease quantity">-</button><input id="qty" type="number" value="1" min="1"><button type="button" data-qplus aria-label="Increase quantity">+</button></div>
       </div>
-      <button class="btn btn-wide" data-detail-add>Add to Cart</button>
+      <button class="btn" data-detail-add>Add to Cart</button></div>
     </div>`;
   const qty = $("#qty", wrap);
   $("[data-qminus]", wrap).addEventListener("click", () => { qty.value = Math.max(1, (parseInt(qty.value) || 1) - 1); });
   $("[data-qplus]", wrap).addEventListener("click", () => { qty.value = (parseInt(qty.value) || 1) + 1; });
   $("[data-detail-add]", wrap).addEventListener("click", () => addToCart(p.id, Math.max(1, parseInt(qty.value) || 1)));
-  const rel = $("[data-related]");
-  if (rel) { rel.innerHTML = PRODUCTS.filter(x => x.id !== p.id).map(x => cardHTML(x, rel.dataset.related)).join(""); bindAddButtons(rel); }
+  $$("[data-thumb]", wrap).forEach(t => t.addEventListener("click", () => {
+    $("[data-main-img]", wrap).src = t.dataset.thumb;
+    $$("[data-thumb]", wrap).forEach(x => x.classList.remove("active")); t.classList.add("active");
+  }));
+  const acc = $("[data-accordions]");
+  if (acc) {
+    const facts = [`Name: ${p.name}`, `Size: ${p.size}`, `Brand: ${p.brand}`];
+    if (p.id === "melano") facts.push("Code: STT056789");
+    acc.innerHTML = `
+      <details class="acc" open><summary>Product Facts</summary><div class="acc-body">${facts.map(f => `<p>${f}</p>`).join("")}</div></details>
+      <details class="acc"><summary>On the Box</summary><div class="acc-body">${p.lines.map(l => `<p>&ldquo;${l}&rdquo;</p>`).join("")}</div></details>
+      <details class="acc"><summary>Price</summary><div class="acc-body"><p>${priceText(p.id)}</p></div></details>`;
+  }
 }
 function cartRowsHTML(editable) {
   const c = getCart(); const ids = Object.keys(c);
@@ -99,10 +164,10 @@ function cartRowsHTML(editable) {
     const lineTotal = n !== null ? (n * c[id]).toString() : priceText(id);
     return `<div class="cart-row">
       <img src="${p.img}" alt="${p.name}">
-      <div class="cart-info"><h3>${p.name}</h3><p class="size">${p.size}</p><p class="price">${priceText(id)}</p></div>
+      <div class="cart-info"><h3>${p.name}</h3><p class="size">${p.size}</p></div>
       ${editable ? `<div class="qty-ctrl"><button type="button" data-dec="${id}" aria-label="Decrease">-</button><span>${c[id]}</span><button type="button" data-inc="${id}" aria-label="Increase">+</button></div>
       <p class="line-total">${lineTotal}</p>
-      <button type="button" class="remove-btn" data-remove="${id}">Remove</button>`
+      <button type="button" class="remove-btn" data-remove="${id}" aria-label="Remove item">X</button>`
       : `<p class="qty-label">Quantity: ${c[id]}</p><p class="line-total">${lineTotal}</p>`}
     </div>`; }).join("");
 }
@@ -142,7 +207,8 @@ function renderCheckout() {
       <p>${order.name} - ${order.phone}</p><p>${order.address}, ${order.city}</p>
       ${order.items.map(i => `<p class="sum-line"><span>${i.name} (${i.size}) x ${i.qty}</span><span>${i.price}</span></p>`).join("")}
       <p><a class="btn" href="shop.html">Continue Shopping</a></p>`;
-    conf.style.display = ""; form.style.display = "none"; if (sum) sum.style.display = "none";
+    conf.style.display = ""; form.style.display = "none"; if (sum) (sum.closest(".summary-box") || sum).style.display = "none";
+    $$("[data-place-order]").forEach(b => b.style.display = "none");
     conf.scrollIntoView();
   });
 }
