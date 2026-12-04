@@ -248,6 +248,7 @@ function renderCheckout() {
       <p>${order.name} - ${order.phone}</p><p>${order.address}, ${order.city}</p>
       <p class="sum-count">${order.items.reduce((a, i) => a + i.qty, 0)} item${order.items.reduce((a, i) => a + i.qty, 0) === 1 ? "" : "s"}</p>
       ${order.items.map(i => `<p class="sum-line"><span>${i.name} (${i.size}) x ${i.qty}</span>${i.price !== "Price: to be confirmed" ? `<span>${i.price}</span>` : ""}</p>`).join("")}
+      ${(() => { let t = 0, all = order.items.length > 0; order.items.forEach(i => { const n = parseFloat(String(i.price).replace(/[^0-9.]/g, "")); if (i.price === "Price: to be confirmed" || isNaN(n)) all = false; else t += n * i.qty; }); return `<p class="sum-line sum-total"><span>Total</span><span>${all ? t : '<span class="tbc-text">Price: to be confirmed</span>'}</span></p>`; })()}
       <p><a class="btn" href="shop.html">Continue Shopping</a></p>`;
     conf.style.display = ""; conf.classList.remove("settle"); void conf.offsetWidth; conf.classList.add("settle"); form.style.display = "none"; if (sum) (sum.closest(".summary-box") || sum).style.display = "none";
     $$("[data-place-order]").forEach(b => b.style.display = "none");

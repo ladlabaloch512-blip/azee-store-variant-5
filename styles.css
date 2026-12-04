@@ -317,3 +317,7 @@ h1.page-title { text-align: center; }
   .sum-line.sum-total > span:first-child { flex: 0 0 auto; }
   .sum-line.sum-total > span:last-child { white-space: nowrap; flex-shrink: 0; margin-left: auto; }
 }
+@media (max-width: 370px) {
+  .footer-in { grid-template-columns: 1fr; }
+  .footer-in > div:first-child { min-width: 0; }
+}
