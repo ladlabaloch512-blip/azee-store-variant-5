@@ -321,3 +321,7 @@ h1.page-title { text-align: center; }
   .footer-in { grid-template-columns: 1fr; }
   .footer-in > div:first-child { min-width: 0; }
 }
+
+/* ---- Fresh-match drift fixes FM15 (Variant 5 titles) ---- */
+.cart-title { font-size: 40px; text-transform: uppercase; }
+.page-title.co-title { font-size: 40px; color: var(--gold-bright); text-transform: uppercase; letter-spacing: 2px; text-align: left; }
