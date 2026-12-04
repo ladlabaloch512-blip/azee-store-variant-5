@@ -51,8 +51,7 @@ function cardHTML(p, style) {
         <p class="size">${p.size}</p>
         ${p.lines.map(l => `<p class="line">${l}</p>`).join("")}
         ${priceHTML(p.id)}
-        <button class="btn btn-wide" data-add="${p.id}">Add to Cart</button>
-        <a class="btn btn-outline btn-wide" href="product.html?p=${p.id}">View Details</a>
+        <div class="row-actions"><button class="btn" data-add="${p.id}">Add to Cart</button><a class="btn btn-outline" href="product.html?p=${p.id}">View Details</a></div>
       </div></article>`;
   }
   if (style === "wcard") {
@@ -130,11 +129,11 @@ function renderDetail() {
   document.title = p.name + " - AZEE Aesthetic Clinic & Maternity Home";
   const crumb = $("[data-breadcrumb]");
   if (crumb) crumb.innerHTML = `<a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span>${p.name}</span>`;
-  const factsList = [`Name: ${p.name}`, `Size: ${p.size}`, `Brand: ${p.brand}`];
+  const factsList = [`Size: ${p.size}`, `Brand: ${p.brand}`];
   if (p.id === "melano") factsList.push("Code: STT056789");
-  const factsHTML = document.body.dataset.variant === "3" ? `<div class="facts-list"><h2>Product Facts</h2>${factsList.map(f => `<p>${f}</p>`).join("")}${p.lines.map(l => `<p>&ldquo;${l}&rdquo;</p>`).join("")}</div>` : "";
+  const factsHTML = document.body.dataset.variant === "3" ? `<div class="facts-list"><h2>Product Facts</h2>${factsList.map(f => `<p>${f}</p>`).join("")}</div>` : "";
   wrap.innerHTML = `
-    <div class="detail-media"><img data-main-img src="${p.img}" alt="${p.name}">${factsHTML}</div>
+    <div class="detail-media"><img data-main-img src="${p.img}" alt="${p.name}"></div>
     <div class="detail-body">
       <p class="brand">${p.brand}</p>
       <h1>${p.name}</h1>
@@ -145,6 +144,7 @@ function renderDetail() {
         <div class="qty-ctrl"><button type="button" data-qminus aria-label="Decrease quantity">-</button><input id="qty" type="number" value="1" min="1"><button type="button" data-qplus aria-label="Increase quantity">+</button></div>
       </div>
       <button class="btn" data-detail-add>Add to Cart</button></div>
+      ${factsHTML}
       ${document.body.dataset.variant === "5" ? '<div data-accordions></div>' : ''}
     </div>`;
   const qty = $("#qty", wrap);
@@ -182,13 +182,19 @@ function renderDetail() {
     <article class="mini-card">
       <a href="product.html?p=${o.id}"><img src="${o.img}" alt="${o.name}"></a>
       <div class="mini-body"><h3><a href="product.html?p=${o.id}">${o.name}</a></h3><p class="size">${o.size}</p>${priceHTML(o.id)}
-      <button class="btn" data-add="${o.id}">Add to Cart</button></div>
+      <button class="btn" data-add="${o.id}">Add to Cart</button>
+      <a class="btn btn-ghost mini-view" href="product.html?p=${o.id}">View Details</a></div>
     </article>`).join("")}</div></section>`);
   bindAddButtons(wrap.parentElement);
-  // I-02: sticky mobile buy bar (no animation; page padded so it never covers content)
+  // I-02 + R2-C-01 + R2-I-01: sticky mobile buy bar (name + price state + action).
+  // Shown only while the in-flow buy block is out of view; instant show/hide, no animation.
   document.body.classList.add("has-sticky");
-  document.body.insertAdjacentHTML("beforeend", `<div class="sticky-buy"><span>${p.name}</span><button class="btn" data-sticky-add>Add to Cart</button></div>`);
+  document.body.insertAdjacentHTML("beforeend", `<div class="sticky-buy"><span class="sticky-name">${p.name}</span>${priceHTML(p.id)}<button class="btn" data-sticky-add>Add to Cart</button></div>`);
   $("[data-sticky-add]").addEventListener("click", () => addToCart(p.id, Math.max(1, parseInt(($("#qty") || {}).value) || 1)));
+  const buyBlock = $(".buy-row", wrap), bar = $(".sticky-buy");
+  if (buyBlock && bar && "IntersectionObserver" in window) {
+    new IntersectionObserver(entries => { bar.classList.toggle("show", !entries[0].isIntersecting); }, { threshold: 0 }).observe(buyBlock);
+  } else if (bar) { bar.classList.add("show"); }
 }
 function cartRowsHTML(editable) {
   const c = getCart(); const ids = Object.keys(c);
@@ -252,10 +258,13 @@ function renderAdmin() {
   const form = $("[data-admin-prices]"); if (!form) return;
   const prices = getPrices();
   PRODUCTS.forEach(p => { const inp = form.elements[p.id]; if (inp) inp.value = prices[p.id] || ""; });
+  const showStates = () => PRODUCTS.forEach(p => { const el = document.querySelector(`[data-price-state="${p.id}"]`); if (el) el.textContent = "Currently showing: " + priceText(p.id); });
+  showStates();
   form.addEventListener("submit", e => {
     e.preventDefault();
     const out = {}; PRODUCTS.forEach(p => { const v = form.elements[p.id].value.trim(); if (v) out[p.id] = v; });
     save(K.prices, out);
+    showStates();
     const st = $("[data-admin-status]"); if (st) st.textContent = "Saved. Prices are now shown on the storefront.";
     toast("Saved");
   });
